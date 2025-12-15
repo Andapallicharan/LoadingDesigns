@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; 
+        }
+        body{
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: black; */
+        }
+        @keyframes m {
+                from{
+                    transform:translateX(0px);
+                }
+                to{
+                    transform:translateX(400px);
+                }
+            }
+            @keyframes rotate {
+                from{
+                    transform: rotate(0deg);
+                }
+                to{
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes angles {
+                0%{
+                 background-image: conic-gradient(red 0deg 0deg,transparent 0deg 360deg);   
+                }
+                25%{
+                 background-image: conic-gradient(red 0deg 90deg,transparent 91deg 360deg);   
+                }
+                50%{
+                 background-image: conic-gradient(red 0deg 180deg,transparent 181deg 360deg);   
+                }
+                75%{
+                 background-image: conic-gradient(red 0deg 270deg,transparent 271deg 360deg);   
+                }
+                100%{
+                 background-image: conic-gradient(red 0deg 360deg); 
+                }
+            }
+            @keyframes liquid {
+                95%,100%{
+                    background-size: 100% 100%;
+                }
+            }
+            @keyframes ro  {
+                0%{
+                    opacity: 0.1;
+                }
+                50%{
+                    opacity: 0.5;
+                }
+                100%{
+                 opacity: 1;   
+                }
+            }
+        .parent{
+            
+            height: 500px;
+            width: 500px;
+            /*background-color: red; */
+        }
+        .child{
+            height: 50px;
+            width: 50px;
+            display: flex;
+            animation-name: m;
+            animation-duration:1s;
+            animation-iteration-count: infinite;
+        }
+        .child:first-child{
+            background-color: aqua;
+            animation-timing-function: ease;
+        }
+        .child:last-child{
+            background-color: green;
+            animation-timing-function: ease-in;
+        }
+        .child:nth-child(2){
+            background-color: antiquewhite;
+            animation-timing-function: ease-out;
+        }
+         .child:nth-child(3){
+            background-color: gray;
+            animation-timing-function: ease-in-out;
+        }
+         .child:nth-child(4){
+            background-color: orange;
+            animation-timing-function: linear;
+        }
+        .loader{
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            border: 5px solid rgb(211, 211, 246);
+            border-top: 6px solid rgb(80, 72, 72);
+            animation: rotate 1s infinite ease-in-out;
+        }
+        .angleloader{
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            /* background-color: red; */
+            animation: angles 2s infinite ease-in-out;
+        }
+        .liqloader{
+            height: 100px;
+            width: 100px;
+            background-color: grey;
+            background-image: linear-gradient(red,red);
+            border-radius: 50%;
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: 100% 0%;
+            animation: liquid 1s infinite linear ;
+        }
+        .childs{
+            height: 15px;
+            width: 15px;
+            background-color: red;
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: ro infinite linear 1s;
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <div class="child"></div>
+        <div class="child"></div>
+        <div class="child"></div>
+        <div class="child"></div>
+        <div class="child"></div>
+    </div>
+       <div class="loader"></div>
+       <div class="angleloader"></div>
+      <div class="liqloader"></div>
+       <div class="childs"></div>
+       <div class="childs"></div>
+       <div class="childs"></div>
+</body>
+</html>
